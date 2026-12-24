@@ -15,15 +15,15 @@
 set -Eeuo pipefail
 umask 077
 
-RELEASE_TAG=v3.0.3
+RELEASE_TAG=v3.0.4
 RELEASE_URL=https://github.com/xiaofujie369/xbord-node-v3/releases/download/$RELEASE_TAG
 declare -A NODE_SHA256=(
-    [amd64]=203cb90c7e89f38d5ff4cf52ba40085a772a7afa7172fdc92eeb7dd61cdca1f1
-    [arm64]=67eecf6f54f873a69ac716a91680d21faebc4b9151e8ac3f079e11396cb7ea60
+    [amd64]=06d4f91a8746893545e20f3519e4036f26ad27259947a7fc8db5c60f46521bc7
+    [arm64]=53d61f35f262043c06bb74968e01bb113e5beec75eac34b0fc296b7544ccf7b3
 )
 declare -A CLI_SHA256=(
-    [amd64]=513dbdbb80ce2daee3b5039475a8bb970eb979eccee34277eea1882ab23a7e17
-    [arm64]=df88023dc1674ff434e0968be2bba7cb60b1527a56c1e3045770e1b561e19996
+    [amd64]=7c11bc35904e953ba2c279bcdcc7f80bafb7c5350e224559a322d78387e3f148
+    [arm64]=2722dd0b2023a3fc2585f6708b2b948201e61b07185afd9d0263c4ab273f484c
 )
 WORK_DIR=${XBNODE_WORK_DIR:-/root/xbnode-v3-download}
 BACKUP_ROOT=/root

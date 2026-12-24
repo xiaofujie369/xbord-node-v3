@@ -2,10 +2,10 @@
 # One entry point for fresh installs and maintenance of standard installations.
 set -Eeuo pipefail
 umask 077
-RELEASE=v3.0.3
+RELEASE=v3.0.4
 # SHA-256 of the release binary and of scripts/xbnode-v3.sh (used to upgrade existing installs).
-BINARY_SHA=203cb90c7e89f38d5ff4cf52ba40085a772a7afa7172fdc92eeb7dd61cdca1f1
-HELPER_SHA=98190f15f63a23bffaabb0cbb3217d24ecbb5654e9cbee678dde715a36490f37
+BINARY_SHA=06d4f91a8746893545e20f3519e4036f26ad27259947a7fc8db5c60f46521bc7
+HELPER_SHA=e3ba5cdca8fb8046f6a4dcd0713c54038d5fc6b197cfe9da9131ea88a38358cd
 BASE=https://github.com/xiaofujie369/xbord-node-v3/releases/download
 UNIT=xboard-node-custom.service
 fail() { printf '错误：%s\n' "$*" >&2; exit 1; }
