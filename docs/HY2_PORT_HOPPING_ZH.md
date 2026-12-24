@@ -87,7 +87,7 @@ cat /root/hy2-cert/key.pem
 
 保存后，节点程序会自动拉取配置，不用重启。
 
-> **关于跳跃间隔：** 面板里只能填一个固定值。使用 mihomo 1.19.24 或更高版本内核时，可以在客户端配置里写 `hop-interval: 100-150`，每次都会在 100 到 150 秒之间随机选取。旧版内核不支持这种写法，会直接报错。
+> **关于跳跃间隔：** 面板里只能填一个固定值，先填 `120` 即可。想要 100 到 150 秒随机，做完第六步后看第七步，一条命令就能装好。
 
 ## 六、开启端口转发（关键步骤）
 
@@ -157,7 +157,44 @@ ufw allow 35000/udp
 
 只需要放行监听端口 `35000`，因为转发发生在 ufw 检查之前。显示 `inactive` 就不用处理。
 
-## 七、检查和测试
+## 七、可选：跳跃间隔改成 100-150 秒随机
+
+跳跃间隔由面板写进订阅，所以这条命令要在**面板服务器**上执行，不是节点 VPS。用 root 执行：
+
+```bash
+curl -fsL --retry 3 https://raw.githubusercontent.com/xiaofujie369/xbord-node-v3/main/scripts/xboard-hop-random.sh -o /root/xboard-hop-random.sh && bash /root/xboard-hop-random.sh
+```
+
+脚本会自动找到面板，Docker 部署和宝塔（源码）部署都支持。它只安装一个 Xboard 插件，不修改面板自带的文件。
+
+看到 `安装完成：Hysteria2 端口跳跃间隔 100-150 秒随机` 就可以了。客户端**更新订阅**后生效。
+
+不同客户端的效果：
+
+| 客户端 | 效果 |
+| --- | --- |
+| mihomo 内核 1.19.24 及以上，并且订阅请求里带有内核版本号 | 每次换端口都在 100-150 秒之间随机 |
+| 其他客户端（sing-box、小火箭、旧版 mihomo 等） | 每次更新订阅时随机取一个 100-150 的数，下次更新前不变 |
+
+想改成别的范围，重新执行并带上秒数：
+
+```bash
+bash /root/xboard-hop-random.sh --min 60 --max 90
+```
+
+也可以在面板后台的「插件管理」里修改秒数或停用。卸载后恢复成节点里填写的固定值：
+
+```bash
+bash /root/xboard-hop-random.sh uninstall
+```
+
+如果提示找到多个面板，或者没有找到面板，用 `--dir` 指定面板目录，Docker 部署用 `--container` 指定容器名：
+
+```bash
+bash /root/xboard-hop-random.sh --dir /www/wwwroot/你的面板目录
+```
+
+## 八、检查和测试
 
 ```bash
 systemctl is-active xboard-node-custom
@@ -174,7 +211,7 @@ apt-get install -y tcpdump
 tcpdump -ni any 'udp and dst portrange 35000-39000'
 ```
 
-## 八、常见问题
+## 九、常见问题
 
 | 现象 | 处理方法 |
 |---|---|
@@ -185,7 +222,7 @@ tcpdump -ni any 'udp and dst portrange 35000-39000'
 | 脚本提示端口被占用 | 换一段端口，面板和转发规则要一起改 |
 | 执行过 `systemctl restart nftables` 后失效 | 方法 1 执行 `systemctl restart xbnode-port-range`，方法 2 执行 `systemctl restart hy2-hop` |
 
-## 九、升级、回滚和卸载
+## 十、升级、回滚和卸载
 
 ```bash
 bash /root/xbnode-v3.sh upgrade     # 升级，配置不变，失败会自动退回旧版
@@ -201,7 +238,7 @@ rm -f /etc/systemd/system/hy2-hop.service /etc/hy2-hop.nft
 systemctl daemon-reload
 ```
 
-## 十、几点说明
+## 十一、几点说明
 
 - **端口跳跃为什么有用：** 公开研究显示，防火墙对 QUIC 的封锁按“客户端 IP + 服务器 IP + 目的端口”生效，持续约 180 秒，换端口就不在封锁范围内。
 - **180 秒不是连接时长上限：** 它是触发封锁之后的持续时间，不是“连接超过 180 秒就会断”。

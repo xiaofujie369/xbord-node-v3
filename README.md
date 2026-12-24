@@ -23,6 +23,7 @@ apt-get update && apt-get install -y ca-certificates curl && curl -fL --retry 3 
 程序由 GitHub Actions 编译，脚本会核对 SHA-256。已安装过的机器执行同一条命令会备份并升级，配置保留。
 
 - [Hysteria2 端口跳跃完整教程](docs/HY2_PORT_HOPPING_ZH.md)
+- 端口跳跃间隔随机（在面板服务器执行）：`scripts/xboard-hop-random.sh`，见教程第七步
 - [证书申请与自动续期](docs/SETUP_RENEWAL_ZH.md)
 
 升级、回滚、端口范围转发（amd64 / arm64）：
