@@ -5,7 +5,7 @@ umask 077
 RELEASE=v3.0.3
 # SHA-256 of the release binary and of scripts/xbnode-v3.sh (used to upgrade existing installs).
 BINARY_SHA=203cb90c7e89f38d5ff4cf52ba40085a772a7afa7172fdc92eeb7dd61cdca1f1
-HELPER_SHA=5a7a3bcd6e6289baab99900ee3ffb06245d8a49a4fbf2421b67d8cf20957c2b5
+HELPER_SHA=98190f15f63a23bffaabb0cbb3217d24ecbb5654e9cbee678dde715a36490f37
 BASE=https://github.com/xiaofujie369/xbord-node-v3/releases/download
 UNIT=xboard-node-custom.service
 fail() { printf '错误：%s\n' "$*" >&2; exit 1; }

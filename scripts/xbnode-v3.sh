@@ -227,7 +227,7 @@ UNIT
     systemctl restart "$PR_UNIT" && "$nft" list table inet "$PR_TABLE" >/dev/null || fail '转发规则加载失败，请查看 journalctl -u xbnode-port-range'
     say "已开启端口范围：$PR_LO-$PR_HI（TCP+UDP）→ 节点端口 $PR_TO，开机自动生效"
     say "面板「连接端口」填 $PR_LO-$PR_HI、「服务端口」填 $PR_TO；云服务商安全组放行 $PR_LO-$PR_HI 的 TCP 和 UDP"
-    ss -Hlnt "sport = :$PR_TO" | grep -q . ||
+    ss -Hlntu "sport = :$PR_TO" | grep -q . ||
         say "提示：节点当前没有在 $PR_TO 端口监听，请确认面板「服务端口」填的是 $PR_TO"
 }
 
