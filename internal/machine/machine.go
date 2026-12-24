@@ -172,12 +172,24 @@ func (o *Orchestrator) startNode(ctx context.Context, mn panel.MachineNode) {
 
 	go func() {
 		defer close(done)
+		defer o.forgetNode(mn.ID, done)
 		defer o.unregisterNode(mn.ID)
+		defer cancel()
 		if err := svc.Run(nodeCtx); err != nil {
-			nlog.Core().Error("machine node exited with error",
+			nlog.Core().Error("machine node exited with error, retrying on the next panel sync",
 				"node_id", mn.ID, "error", err)
 		}
 	}()
+}
+
+// forgetNode drops the handle of a node that exited on its own, so that the
+// next discovery starts it again, e.g. after its configuration was corrected.
+func (o *Orchestrator) forgetNode(nodeID int, done chan struct{}) {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	if h, ok := o.nodes[nodeID]; ok && h.done == done {
+		delete(o.nodes, nodeID)
+	}
 }
 
 func (o *Orchestrator) stopNode(nodeID int) {
