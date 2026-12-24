@@ -18,12 +18,12 @@ umask 077
 RELEASE_TAG=v3.0.3
 RELEASE_URL=https://github.com/xiaofujie369/xbord-node-v3/releases/download/$RELEASE_TAG
 declare -A NODE_SHA256=(
-    [amd64]=48a20dc86f00ee8f6050df54a616da519ca39eaa9d34b9a381cb9110e1c09c2f
-    [arm64]=15bfcb32d91d4296549e13f35284d5f1700bc5b0b4854c2d822691ad9bcc9593
+    [amd64]=203cb90c7e89f38d5ff4cf52ba40085a772a7afa7172fdc92eeb7dd61cdca1f1
+    [arm64]=67eecf6f54f873a69ac716a91680d21faebc4b9151e8ac3f079e11396cb7ea60
 )
 declare -A CLI_SHA256=(
-    [amd64]=4ee54b1914a796b8543dfce4d2eeeca1f625748f5c0469045ea4d32c3a729755
-    [arm64]=ad31c1b9412d46d6966809ec8b7e0cf7f6318845f49f1b757c10b5b7e619e540
+    [amd64]=513dbdbb80ce2daee3b5039475a8bb970eb979eccee34277eea1882ab23a7e17
+    [arm64]=df88023dc1674ff434e0968be2bba7cb60b1527a56c1e3045770e1b561e19996
 )
 WORK_DIR=${XBNODE_WORK_DIR:-/root/xbnode-v3-download}
 BACKUP_ROOT=/root
